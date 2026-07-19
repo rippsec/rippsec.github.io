@@ -30,6 +30,15 @@ defaults:
     values:
       layout: "page"
 
+jekyll_compose:
+  default_front_matter:
+    posts:
+      description: ""
+      categories:
+        - articles
+      tags:
+        -
+
 exclude:
   - Gemfile
   - Gemfile.lock
