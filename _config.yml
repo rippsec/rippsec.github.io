@@ -1,0 +1,37 @@
+title: "RIPPSEC" # placeholder — change to taste
+description: "Writeups, research, and notes."
+author: "RIPPSEC"
+url: "https://rippsec.com"
+baseurl: ""
+
+permalink: /:year/:month/:day/:title/
+
+home_posts_limit: 10
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "page"
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor

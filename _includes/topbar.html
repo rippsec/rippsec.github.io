@@ -1,0 +1,12 @@
+<header class="topbar">
+  <nav class="topbar-nav">
+    <ul class="menu">
+      {%- for item in site.data.nav -%}
+      <li>
+        <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      </li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+  <button id="theme-toggle" type="button" aria-label="Toggle color theme">[ · ]</button>
+</header>

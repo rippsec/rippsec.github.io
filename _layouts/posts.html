@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<div class="all-posts">
+  {{ content }}
+  {%- assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
+  {%- for year in posts_by_year -%}
+  <section class="year-group">
+    <h2 class="year-header">{{ year.name }}</h2>
+    <ul class="post-list">
+      {%- for post in year.items -%}
+      <li>
+        <div class="display-line">
+          <span class="time-line">{{ post.date | date: "%Y-%m-%d" }}</span>
+          <a class="link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+        </div>
+      </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+  {%- endfor -%}
+</div>
