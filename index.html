@@ -4,70 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RIPPSEC</title>
-<meta name="description" content="RIPPSEC — offensive security, writeups and research.">
-<meta name="theme-color" content="#050805">
+<meta name="description" content="RIPPSEC: security engineering, writeups and tooling.">
+<meta name="theme-color" content="#1e2227">
 <style>
-  :root { --bg:#050805; --fg:#33ff66; --dim:#1f9a42; --faint:#14602a; --hi:#b6ffc9; }
+  :root { --bg:#1e2227; --fg:#d0d0d0; --hi:#f2f2f2; --dim:#8a9099; }
   * { box-sizing: border-box; }
-  html, body { margin:0; background:var(--bg); color:var(--fg); }
+  html, body { height:100%; margin:0; background:var(--bg); color:var(--fg); }
   body {
-    font: 15px/1.5 ui-monospace, "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono", monospace;
-    min-height:100vh; padding: 2rem 1rem 3rem;
-    background-image: repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, transparent 1px 3px);
-    text-shadow: 0 0 6px rgba(51,255,102,.35);
+    display:flex; align-items:center; justify-content:center;
+    font-family: ui-monospace, "DejaVu Sans Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: clamp(6px, 2.1vw, 15px);
+    line-height: 1.25;
   }
-  main { max-width: 880px; margin: 0 auto; }
-  pre { margin:0; font: inherit; white-space: pre; overflow-x:auto; }
-  .banner { color: var(--fg); line-height:1.1; font-size: clamp(7px, 1.75vw, 15px); margin-bottom:.5rem; }
-  .dim { color: var(--dim); }
-  .faint { color: var(--faint); }
-  a { color: var(--hi); text-decoration: none; }
-  a:hover, a:focus-visible { background: var(--fg); color: var(--bg); text-shadow:none; outline:none; }
-  .prompt::before { content: "rip@rippsec:~$ "; color: var(--dim); }
-  .block { margin: 1.4rem 0; }
-  .cursor { display:inline-block; width:.6em; background:var(--fg); animation: blink 1.1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity:0; } }
-  @media (prefers-reduced-motion: reduce) { .cursor { animation:none; } }
-  footer { margin-top: 2.5rem; }
+  main { width: 71ch; max-width:100%; }
+  pre { margin:0; font:inherit; white-space:pre; }
+  .art { font-weight:700; color:var(--hi); }
+  .rule { color:var(--dim); margin:2.2em 0 2.6em; }
+  .links, .mail { text-align:center; }
+  .links a + a { margin-left: 8ch; }
+  .mail { margin-top: 2.2em; }
+  a { color:var(--fg); text-decoration:none; border-bottom:1px solid transparent; }
+  a:hover, a:focus-visible { color:var(--hi); border-bottom-color:var(--hi); outline:none; }
+  .links, .mail { font-size: max(1em, 11px); }
 </style>
 </head>
 <body>
 <main>
-
-<pre class="banner" aria-label="RIPPSEC">
-██████╗ ██╗██████╗ ██████╗ ███████╗███████╗ ██████╗
-██╔══██╗██║██╔══██╗██╔══██╗██╔════╝██╔════╝██╔════╝
-██████╔╝██║██████╔╝██████╔╝███████╗█████╗  ██║
-██╔══██╗██║██╔═══╝ ██╔═══╝ ╚════██║██╔══╝  ██║
-██║  ██║██║██║     ██║     ███████║███████╗╚██████╗
-╚═╝  ╚═╝╚═╝╚═╝     ╚═╝     ╚══════╝╚══════╝ ╚═════╝</pre>
-<pre class="dim">  offensive security // writeups // research // tooling</pre>
-
-<div class="block">
-<pre class="prompt">whoami</pre>
-<pre>rip — pentester. breaks things, writes down how.</pre>
-</div>
-
-<div class="block">
-<pre class="prompt">ls -l /</pre>
-<pre>
-<span class="dim">┌────────────────────────────────────────────────────────────┐</span>
-<span class="dim">│</span> <span class="faint">drwxr-xr-x</span>  <a href="https://writeups.rippsec.com">/writeups</a>   HTB, DockerLabs, exploit dev notes <span class="dim">│</span>
-<span class="dim">│</span> <span class="faint">drwxr-xr-x</span>  <a href="https://github.com/rippsec">/github</a>     tools, PoCs and CVE exploits       <span class="dim">│</span>
-<span class="dim">└────────────────────────────────────────────────────────────┘</span></pre>
-<pre class="dim">more directories mounted soon...</pre>
-</div>
-
-<div class="block">
-<pre class="prompt">cat /etc/motd</pre>
-<pre class="dim">only test what you are authorized to test.</pre>
-</div>
-
-<footer>
-<pre class="faint">────────────────────────────────────────────────────────────</pre>
-<pre class="prompt">mail <a href="mailto:rip@rippsec.com">rip@rippsec.com</a> <span class="cursor">&nbsp;</span></pre>
-</footer>
-
+<pre class="art" aria-label="RIPPSEC">
+              ,,
+`7MM"""Mq.    db                       .M"""bgd
+  MM   `MM.                           ,MI    "Y
+  MM   ,M9  `7MM `7MMpdMAo.`7MMpdMAo. `MMb.      .gP"Ya   ,p6"bo
+  MMmmdM9     MM   MM   `Wb  MM   `Wb   `YMMNq. ,M'   Yb 6M'  OO
+  MM  YM.     MM   MM    M8  MM    M8 .     `MM 8M"""""" 8M
+  MM   `Mb.   MM   MM   ,AP  MM   ,AP Mb     dM YM.    , YM.    ,
+.JMML. .JMM..JMML. MMbmmd'   MMbmmd'  P"Ybmmd"   `Mbmmd'  YMbmd'
+                   MM        MM
+                 .JMML.    .JMML.</pre>
+<pre class="rule">+---------------------------------------------------------------+</pre>
+<div class="links"><a href="https://writeups.rippsec.com">/writeups</a><a href="https://github.com/rippsec">/github</a></div>
+<div class="mail"><a href="mailto:rip@rippsec.com">rip@rippsec.com</a></div>
 </main>
 </body>
 </html>
